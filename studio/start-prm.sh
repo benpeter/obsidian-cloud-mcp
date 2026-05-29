@@ -1,8 +1,5 @@
 #!/bin/bash
 # studio/start-prm.sh
 set -euo pipefail
-export NVM_DIR="/Users/bp/.nvm"
-# shellcheck disable=SC1091
-[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-nvm use 24 >/dev/null 2>&1 || true
-exec node /Users/bp/obsidian-mcp/prm-responder.mjs
+# Absolute node path for deterministic launchd execution. Pinned to the nvm default.
+exec /Users/bp/.nvm/versions/node/v24.11.1/bin/node /Users/bp/obsidian-mcp/prm-responder.mjs

@@ -2,10 +2,9 @@
 # studio/start-mcp.sh
 set -euo pipefail
 
-export NVM_DIR="/Users/bp/.nvm"
-# shellcheck disable=SC1091
-[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-nvm use 24 >/dev/null 2>&1 || true
+# Absolute node path for deterministic launchd execution (no shell init / nvm resolution).
+# Pinned to the installed nvm default; update if the node version changes (see studio/README.md).
+NODE=/Users/bp/.nvm/versions/node/v24.11.1/bin/node
 
 # Load env (incl. OBSIDIAN_API_KEY); mcp.env is deployed separately and not committed.
 set -a
@@ -20,4 +19,4 @@ for _ in $(seq 1 30); do
 done
 
 cd /Users/bp/obsidian-mcp/server
-exec node dist/index.js
+exec "$NODE" dist/index.js
