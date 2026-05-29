@@ -7,9 +7,9 @@ credentials-file: /Users/bp/.cloudflared/__TUNNEL_ID__.json
 ingress:
   # PRM is static and served by the local responder (the MCP server 404s on it).
   # `path` is a regex; the dot is escaped. First matching rule wins, so this precedes /mcp.
-  - hostname: mcp-obs.ben-peter.com
+  - hostname: obsidian-mcp.mostly-hallucinations.com
     path: /\.well-known/oauth-protected-resource
     service: http://127.0.0.1:8081
-  - hostname: mcp-obs.ben-peter.com
+  - hostname: obsidian-mcp.mostly-hallucinations.com
     service: http://127.0.0.1:3000
   - service: http_status:404

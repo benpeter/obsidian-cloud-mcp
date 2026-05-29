@@ -8,7 +8,7 @@ const PORT = 8081;
 const WELL_KNOWN = '/.well-known/oauth-protected-resource';
 
 const BODY = JSON.stringify({
-  resource: 'https://mcp-obs.ben-peter.com',
+  resource: 'https://obsidian-mcp.mostly-hallucinations.com',
   authorization_servers: ['https://obsidian-mcp-oauth-proxy.benpeter.workers.dev'],
   bearer_methods_supported: ['header'],
   scopes_supported: ['mcp'],
