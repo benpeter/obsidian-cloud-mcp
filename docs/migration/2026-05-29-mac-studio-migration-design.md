@@ -60,6 +60,16 @@ graph LR
 
 ## 5. Ingress + certs (Cloudflare Tunnel)
 
+> **UPDATE 2026-05-29 (during execution):** `ben-peter.com` DNS is hosted at **domaindiscount24**, NOT
+> Cloudflare — so `cloudflared tunnel route dns` cannot manage `mcp-obs.ben-peter.com`. Decision: host
+> the MCP endpoint at a **new hostname on an existing Cloudflare zone**:
+> **`obsidian-mcp.mostly-hallucinations.com`**. The hostname below changes accordingly. Consequences:
+> (a) the Worker needs **no change** (verified: it has no hardcoded resource/audience for the MCP host);
+> (b) the cutover is **simpler and safer** — the new hostname is created fresh and tested in parallel
+> while the old Hetzner endpoint keeps serving; "cutover" = re-point the claude.ai connector to the new
+> URL; rollback = keep using the old connector. There is **no production A-record flip** (§9/Plan Task 12
+> are simplified at execution time).
+
 1. Install on `studio`: `brew install cloudflared`.
 2. `cloudflared tunnel login` (one-time browser auth; **needs Ben** — see §11).
 3. Create a named tunnel, e.g. `cloudflared tunnel create obsidian-mcp-studio`. This writes

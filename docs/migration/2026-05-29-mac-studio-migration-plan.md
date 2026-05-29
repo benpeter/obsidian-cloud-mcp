@@ -636,6 +636,17 @@ auto-login setting before proceeding to cutover.
 
 ## Phase D — Cutover
 
+> **UPDATE 2026-05-29:** Hostname is **`obsidian-mcp.mostly-hallucinations.com`** (not
+> `mcp-obs.ben-peter.com` — that domain's DNS isn't on Cloudflare). Because the new hostname is
+> **fresh**, Tasks 11–12 are simpler than written below: there is **no existing A-record to delete/flip**.
+> Instead: (1) `cloudflared tunnel route dns obsidian-mcp-studio obsidian-mcp.mostly-hallucinations.com`
+> creates the record; (2) verify `401` + PRM on `https://obsidian-mcp.mostly-hallucinations.com`;
+> (3) 🟡 NEEDS BEN — in claude.ai, **add/replace the connector** with `https://obsidian-mcp.mostly-hallucinations.com/mcp`
+> and run a read+write test. **Rollback** = simply keep the existing `mcp-obs.ben-peter.com` connector
+> (Hetzner stays up untouched until decommission). The temp-hostname dance in Task 11 is unnecessary —
+> test the real new hostname directly. The A-record delete/recreate commands in Task 12/Rollback below
+> are obsolete; use the CNAME-only flow just described.
+
 ### Task 11: Verify the tunnel end-to-end on a temporary hostname
 
 **Files:** none
