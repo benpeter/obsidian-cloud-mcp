@@ -1,0 +1,15 @@
+# studio/cloudflared/config.yml
+# Deployed to /Users/bp/.cloudflared/config.yml on studio.
+# Replace __TUNNEL_ID__ with the id from `cloudflared tunnel create` (Task 5).
+tunnel: __TUNNEL_ID__
+credentials-file: /Users/bp/.cloudflared/__TUNNEL_ID__.json
+
+ingress:
+  # PRM is static and served by the local responder (the MCP server 404s on it).
+  # `path` is a regex; the dot is escaped. First matching rule wins, so this precedes /mcp.
+  - hostname: mcp-obs.ben-peter.com
+    path: /\.well-known/oauth-protected-resource
+    service: http://127.0.0.1:8081
+  - hostname: mcp-obs.ben-peter.com
+    service: http://127.0.0.1:3000
+  - service: http_status:404
