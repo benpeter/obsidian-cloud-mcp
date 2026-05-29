@@ -1,6 +1,6 @@
 # Obsidian Cloud MCP
 
-[![100% Vibe_Coded](https://img.shields.io/badge/100%25-Vibe_Coded-ff69b4?style=for-the-badge&logo=claude&logoColor=white)](https://github.com/trieloff/vibe-coded-badge-action)
+[![40% Vibe_Coded](https://img.shields.io/badge/40%25-Vibe_Coded-ff69b4?style=for-the-badge&logo=claude&logoColor=white)](https://github.com/ai-ecoverse/vibe-coded-badge-action)
 
 Access your Obsidian vault from Claude.ai on any device, including mobile, via an OAuth-protected MCP server running natively on a home Mac Studio.
 
