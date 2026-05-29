@@ -10,6 +10,21 @@
 
 ---
 
+## Execution corrections (discovered 2026-05-29 during run — supersede the tasks below)
+
+1. **Hostname:** `obsidian-mcp.mostly-hallucinations.com` (ben-peter.com DNS isn't on Cloudflare). See Phase D note.
+2. **MCP source (Task 6):** the deployed server is **`benpeter/obsidian-mcp-server` @ `92ebb79`** (introspection
+   PR #33 + Hono fix PR #32), **not** `cyanheads@57cce88` (which lacks the `introspection` auth mode and made
+   the server refuse to start). Commit `92ebb79` is not cleanly re-fetchable from the fork; the working tree was
+   reproduced by copying the source out of the running Hetzner container, then `npm ci && npm run build`.
+3. **cloudflared (Task 9):** `cloudflared service install` produced a no-op daemon (bare `cloudflared`).
+   Replaced with our own LaunchDaemon `studio/launchd/com.benpeter.cloudflared.plist`
+   (`/Library/LaunchDaemons/com.benpeter.cloudflared.plist`, root:wheel 644).
+4. **Wrappers:** pinned to an absolute node path (`/Users/bp/.nvm/versions/node/v24.11.1/bin/node`) for launchd determinism.
+5. **Status:** Phases A, B0, B, C(partial) done — all three services run as persistent daemons and the public
+   endpoint returns `401` + PRM. Remaining: reboot recovery test (Task 10 Step 3), claude.ai cutover (Task 12 Step 4),
+   then Phase E.
+
 ## Conventions & facts (read once)
 
 - This repo lives on the local machine (`silver-air`). All remote commands target `studio` via the
@@ -767,10 +782,16 @@ Then verify `curl -sI https://mcp-obs.ben-peter.com/mcp | grep -i server` shows 
 
 **Files:** none
 
+- [ ] **Step 0 (PREREQUISITE — do before destroy): preserve the MCP server source.**
+The only pristine copy of `benpeter/obsidian-mcp-server@92ebb79` is studio's working tree
+(`/Users/bp/obsidian-mcp/server`) and the Hetzner container. Before teardown, vendor it into this repo
+(commit `server/src`, `package.json`, `package-lock.json`, `tsconfig.json`, build scripts — no `node_modules`/`dist`)
+**or** push it as a tag to the `benpeter/obsidian-mcp-server` fork. Confirm the chosen preservation is committed/pushed.
+
 - [ ] **Step 1: 🟡 NEEDS BEN — confirm intent to destroy**
 
 Destructive and irreversible. Confirm the soak passed (incl. the Task 10 reboot test and steady
-claude.ai use for several days) before proceeding.
+claude.ai use for several days) **and Step 0 preservation is done** before proceeding.
 
 - [ ] **Step 2: Delete the Hetzner server via API** (no local tfstate; the API is the reliable path)
 
