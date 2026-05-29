@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- studio/launchd/com.benpeter.cloudflared.plist
+     System LaunchDaemon (runs as root at boot) for the Cloudflare Tunnel.
+     We manage this ourselves instead of `cloudflared service install`, whose
+     macOS installer produced a no-op ProgramArguments (bare `cloudflared`).
+     Deployed to /Library/LaunchDaemons/com.benpeter.cloudflared.plist (root:wheel, 644). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.benpeter.cloudflared</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/cloudflared</string>
+    <string>--no-autoupdate</string>
+    <string>tunnel</string>
+    <string>--config</string>
+    <string>/Users/bp/.cloudflared/config.yml</string>
+    <string>run</string>
+    <string>obsidian-mcp-studio</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>StandardOutPath</key><string>/Library/Logs/com.benpeter.cloudflared.out.log</string>
+  <key>StandardErrorPath</key><string>/Library/Logs/com.benpeter.cloudflared.err.log</string>
+</dict>
+</plist>
